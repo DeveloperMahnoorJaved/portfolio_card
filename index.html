@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Editable Developer Profile Card with Live Preview and Theme Customizer" />
+  <title>DevCard Studio · Profile Builder</title>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) + DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    id="font-link"
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+  />
+
+  <!-- Font Awesome 6 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════
+       AMBIENT BACKGROUND
+  ════════════════════════════════════ -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-blob bg-blob--a"></div>
+    <div class="bg-blob bg-blob--b"></div>
+    <div class="bg-blob bg-blob--c"></div>
+    <div class="bg-dots"></div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       TOAST NOTIFICATION
+  ════════════════════════════════════ -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+    <span id="toast-text">Profile updated!</span>
+  </div>
+
+  <!-- ════════════════════════════════════
+       PAGE HEADER
+  ════════════════════════════════════ -->
+  <header class="page-header">
+    <div class="page-header__brand">
+      <span class="brand-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+      <span class="brand-name">DevCard <span class="brand-accent">Studio</span></span>
+    </div>
+    <p class="page-header__sub">Build · Preview · Customise</p>
+  </header>
+
+  <!-- ════════════════════════════════════
+       THREE-PANEL LAYOUT
+  ════════════════════════════════════ -->
+  <main class="studio-layout" id="studio-layout">
+
+    <!-- ┌────────────────────────────────┐
+         │  PANEL 1 — EDIT FORM          │
+         └────────────────────────────────┘ -->
+    <section class="panel panel--edit" aria-label="Edit profile details">
+
+      <div class="panel__header">
+        <h2 class="panel__title">
+          <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+          Edit Profile
+        </h2>
+        <span class="panel__badge">Live</span>
+      </div>
+
+      <form class="edit-form" id="edit-form" novalidate>
+
+        <!-- Image upload / URL -->
+        <div class="form-group form-group--image">
+          <label class="form-label" for="inp-image-url">Profile Image</label>
+
+          <!-- Drag-and-drop zone -->
+          <div
+            class="drop-zone"
+            id="drop-zone"
+            role="button"
+            tabindex="0"
+            aria-label="Drag and drop an image here or click to browse"
+          >
+            <img
+              id="drop-preview"
+              class="drop-zone__preview"
+              src="https://api.dicebear.com/9.x/lorelei/svg?seed=DevCard&backgroundColor=1e1b2e&radius=50"
+              alt="Profile image preview"
+            />
+            <div class="drop-zone__overlay">
+              <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+              <span>Drop image or click</span>
+            </div>
+            <input type="file" id="file-input" accept="image/*" class="sr-only" tabindex="-1" />
+          </div>
+
+          <div class="url-row">
+            <input
+              type="url"
+              id="inp-image-url"
+              class="form-input"
+              placeholder="Or paste image URL…"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label class="form-label" for="inp-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="inp-name"
+            class="form-input"
+            placeholder="e.g. Mahnoor Javed"
+            required
+            maxlength="60"
+          />
+          <span class="field-error" id="err-name" role="alert"></span>
+        </div>
+
+        <!-- Role / Title -->
+        <div class="form-group">
+          <label class="form-label" for="inp-role">Role / Title <span class="req" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="inp-role"
+            class="form-input"
+            placeholder="e.g. Frontend Developer"
+            required
+            maxlength="60"
+          />
+          <span class="field-error" id="err-role" role="alert"></span>
+        </div>
+
+        <!-- Short Bio -->
+        <div class="form-group">
+          <label class="form-label" for="inp-bio">Short Bio</label>
+          <textarea
+            id="inp-bio"
+            class="form-input form-textarea"
+            placeholder="Write 2–3 lines about yourself…"
+            maxlength="240"
+            rows="3"
+          ></textarea>
+          <span class="char-count" id="bio-count">0 / 240</span>
+        </div>
+
+        <!-- Social links -->
+        <fieldset class="form-fieldset">
+          <legend class="form-legend">
+            <i class="fa-solid fa-link" aria-hidden="true"></i>
+            Social Links
+          </legend>
+
+          <div class="form-group form-group--icon">
+            <span class="input-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+            <input
+              type="url"
+              id="inp-github"
+              class="form-input form-input--icon"
+              placeholder="https://github.com/username"
+            />
+          </div>
+
+          <div class="form-group form-group--icon">
+            <span class="input-icon"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>
+            <input
+              type="url"
+              id="inp-linkedin"
+              class="form-input form-input--icon"
+              placeholder="https://linkedin.com/in/username"
+            />
+          </div>
+
+          <div class="form-group form-group--icon">
+            <span class="input-icon"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+            <input
+              type="url"
+              id="inp-instagram"
+              class="form-input form-input--icon"
+              placeholder="https://instagram.com/username"
+            />
+          </div>
+        </fieldset>
+
+        <!-- Online / Offline toggle -->
+        <div class="form-group form-group--toggle">
+          <span class="form-label">Availability Status</span>
+          <label class="status-toggle" aria-label="Toggle online status">
+            <input type="checkbox" id="inp-online" checked />
+            <span class="status-toggle__track">
+              <span class="status-toggle__thumb"></span>
+            </span>
+            <span class="status-toggle__label" id="status-toggle-lbl">Online</span>
+          </label>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-update" id="btn-update">
+          <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+          Update Profile
+        </button>
+
+      </form>
+    </section>
+
+
+    <!-- ┌────────────────────────────────┐
+         │  PANEL 2 — LIVE PREVIEW        │
+         └────────────────────────────────┘ -->
+    <section class="panel panel--preview" aria-label="Live profile card preview">
+
+      <div class="panel__header">
+        <h2 class="panel__title">
+          <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          Live Preview
+        </h2>
+        <span class="panel__badge panel__badge--green">Preview</span>
+      </div>
+
+      <!-- The actual profile card -->
+      <div class="preview-stage">
+        <article class="profile-card" id="profile-card">
+
+          <!-- Animated gradient border ring -->
+          <div class="card-ring" aria-hidden="true"></div>
+
+          <div class="card-inner">
+
+            <!-- Status + dots -->
+            <div class="card-topbar">
+              <div class="online-chip" id="preview-status-chip">
+                <span class="online-chip__dot" id="preview-status-dot"></span>
+                <span id="preview-status-label">Online</span>
+              </div>
+              <div class="mac-dots" aria-hidden="true">
+                <span class="mac-dot mac-dot--r"></span>
+                <span class="mac-dot mac-dot--y"></span>
+                <span class="mac-dot mac-dot--g"></span>
+              </div>
+            </div>
+
+            <!-- Avatar -->
+            <div class="card-avatar-wrap">
+              <div class="card-avatar-ring" aria-hidden="true"></div>
+              <img
+                id="preview-avatar"
+                class="card-avatar"
+                src="https://api.dicebear.com/9.x/lorelei/svg?seed=DevCard&backgroundColor=1e1b2e&radius=50"
+                alt="Profile avatar"
+                width="110"
+                height="110"
+              />
+              <span class="card-avatar-badge" aria-hidden="true">
+                <i class="fa-solid fa-code"></i>
+              </span>
+            </div>
+
+            <!-- Name & role -->
+            <header class="card-identity">
+              <h3 class="card-name" id="preview-name">Your Name</h3>
+              <p class="card-role" id="preview-role">
+                <span class="card-role__bracket">&lt;</span>
+                <span id="preview-role-text">Your Role</span>
+                <span class="card-role__bracket">/&gt;</span>
+              </p>
+            </header>
+
+            <!-- Bio -->
+            <p class="card-bio" id="preview-bio">
+              Your short bio will appear here. Fill in the form on the left to get started.
+            </p>
+
+            <!-- Stats -->
+            <dl class="card-stats">
+              <div class="card-stat">
+                <dt class="card-stat__lbl">Projects</dt>
+                <dd class="card-stat__val">48</dd>
+              </div>
+              <div class="card-stat-sep" aria-hidden="true"></div>
+              <div class="card-stat">
+                <dt class="card-stat__lbl">Followers</dt>
+                <dd class="card-stat__val">12k</dd>
+              </div>
+              <div class="card-stat-sep" aria-hidden="true"></div>
+              <div class="card-stat">
+                <dt class="card-stat__lbl">Commits</dt>
+                <dd class="card-stat__val">2.4k</dd>
+              </div>
+            </dl>
+
+            <!-- Social links -->
+            <nav class="card-social" id="preview-social" aria-label="Social media links">
+              <a href="#" id="preview-github" class="card-social-link" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+              <a href="#" id="preview-linkedin" class="card-social-link" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+              <a href="#" id="preview-instagram" class="card-social-link" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="card-actions">
+              <button class="card-btn card-btn--primary" id="follow-btn" aria-pressed="false">
+                <i class="fa-solid fa-user-plus" id="follow-icon" aria-hidden="true"></i>
+                <span id="follow-text">Follow</span>
+              </button>
+              <button class="card-btn card-btn--outline">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <span>Contact</span>
+              </button>
+            </div>
+
+          </div><!-- /.card-inner -->
+        </article>
+      </div><!-- /.preview-stage -->
+
+    </section>
+
+
+    <!-- ┌────────────────────────────────┐
+         │  PANEL 3 — THEME CUSTOMISER   │
+         └────────────────────────────────┘ -->
+    <aside class="panel panel--theme" id="theme-panel" aria-label="Theme customizer">
+
+      <div class="panel__header">
+        <h2 class="panel__title">
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+          Theme Studio
+        </h2>
+        <!-- Dark / Light toggle -->
+        <button
+          id="mode-btn"
+          class="mode-btn"
+          aria-label="Toggle dark / light mode"
+          title="Switch theme mode"
+        >
+          <i id="mode-icon" class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Colors -->
+      <section class="theme-section" aria-labelledby="th-colors">
+        <h3 class="theme-section__title" id="th-colors">
+          <i class="fa-solid fa-palette" aria-hidden="true"></i>
+          Colour Palette
+        </h3>
+        <div class="colour-grid">
+          <label class="colour-field" for="th-page-bg">
+            <span class="colour-field__name">Page BG</span>
+            <input type="color" id="th-page-bg" class="colour-swatch" value="#0d0b18" />
+          </label>
+          <label class="colour-field" for="th-card-bg">
+            <span class="colour-field__name">Card BG</span>
+            <input type="color" id="th-card-bg" class="colour-swatch" value="#1a1630" />
+          </label>
+          <label class="colour-field" for="th-accent">
+            <span class="colour-field__name">Accent</span>
+            <input type="color" id="th-accent" class="colour-swatch" value="#f59e0b" />
+          </label>
+          <label class="colour-field" for="th-text">
+            <span class="colour-field__name">Text</span>
+            <input type="color" id="th-text" class="colour-swatch" value="#f0ecff" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Font -->
+      <section class="theme-section" aria-labelledby="th-font">
+        <h3 class="theme-section__title" id="th-font">
+          <i class="fa-solid fa-font" aria-hidden="true"></i>
+          Typography
+        </h3>
+        <div class="select-wrap">
+          <select id="font-select" class="styled-select" aria-label="Select font family">
+            <option value="Syne">Syne — Geometric Display</option>
+            <option value="Poppins">Poppins — Soft Round</option>
+            <option value="Inter">Inter — Clean Modern</option>
+            <option value="Montserrat">Montserrat — Bold Editorial</option>
+          </select>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="font-preview" id="font-preview">Aa Bb — Quick brown fox</div>
+      </section>
+
+      <!-- Animations -->
+      <section class="theme-section" aria-labelledby="th-anim">
+        <h3 class="theme-section__title" id="th-anim">
+          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+          Effects
+        </h3>
+
+        <div class="toggle-stack">
+          <div class="toggle-item">
+            <div class="toggle-item__meta">
+              <span class="toggle-item__name">Floating Card</span>
+              <span class="toggle-item__hint">Gentle levitate</span>
+            </div>
+            <label class="mini-switch" aria-label="Toggle floating animation">
+              <input type="checkbox" id="sw-float" checked />
+              <span class="mini-switch__track"><span class="mini-switch__thumb"></span></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <div class="toggle-item__meta">
+              <span class="toggle-item__name">Glow Halo</span>
+              <span class="toggle-item__hint">Accent neon aura</span>
+            </div>
+            <label class="mini-switch" aria-label="Toggle glow halo">
+              <input type="checkbox" id="sw-glow" checked />
+              <span class="mini-switch__track"><span class="mini-switch__thumb"></span></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <div class="toggle-item__meta">
+              <span class="toggle-item__name">Hover Lift</span>
+              <span class="toggle-item__hint">Card rises on hover</span>
+            </div>
+            <label class="mini-switch" aria-label="Toggle hover lift">
+              <input type="checkbox" id="sw-hover" checked />
+              <span class="mini-switch__track"><span class="mini-switch__thumb"></span></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <div class="toggle-item__meta">
+              <span class="toggle-item__name">Border Ring</span>
+              <span class="toggle-item__hint">Animated gradient</span>
+            </div>
+            <label class="mini-switch" aria-label="Toggle gradient border ring">
+              <input type="checkbox" id="sw-border" checked />
+              <span class="mini-switch__track"><span class="mini-switch__thumb"></span></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reset -->
+      <div class="theme-footer">
+        <button id="reset-btn" class="btn-reset" aria-label="Reset all settings to default">
+          <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i>
+          Reset All
+        </button>
+        <p class="autosave-note">
+          <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+          Auto-saved to browser
+        </p>
+      </div>
+
+    </aside>
+
+  </main><!-- /.studio-layout -->
+
+  <script src="script.js" defer></script>
+</body>
+</html>
